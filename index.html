@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .form-section {
+            flex: 1;
+            min-width: 280px;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-section h2 {
+            margin-bottom: 15px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 12px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px;
+            border: none;
+            background: #4e73df;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2e59d9;
+        }
+
+        .preview-section {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .resume {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .resume h1 {
+            border-bottom: 2px solid #4e73df;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
+
+        .resume h3 {
+            margin-top: 15px;
+            color: #4e73df;
+        }
+
+        .resume p {
+            margin: 5px 0;
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .resume, .resume * {
+                visibility: visible;
+            }
+            .resume {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1 style="margin-bottom: 20px;">Resume Generator</h1>
+
+<div class="container">
+    <div class="form-section">
+        <h2>Enter Details</h2>
+        <input type="text" id="name" placeholder="Full Name">
+        <input type="email" id="email" placeholder="Email">
+        <textarea id="about" placeholder="About You"></textarea>
+        <textarea id="skills" placeholder="Skills (comma separated)"></textarea>
+        <textarea id="experience" placeholder="Experience"></textarea>
+
+        <button onclick="generateResume()">Generate Resume</button>
+        <button onclick="downloadPDF()">Download PDF</button>
+    </div>
+
+    <div class="preview-section">
+        <div class="resume" id="resumePreview">
+            <h1>Your Name</h1>
+            <p>Email: example@email.com</p>
+
+            <h3>About</h3>
+            <p>Short introduction...</p>
+
+            <h3>Skills</h3>
+            <p>HTML, CSS, JavaScript</p>
+
+            <h3>Experience</h3>
+            <p>Fresher / Experience details...</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function generateResume() {
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const about = document.getElementById("about").value;
+        const skills = document.getElementById("skills").value;
+        const experience = document.getElementById("experience").value;
+
+        const resume = document.getElementById("resumePreview");
+
+        resume.innerHTML = `
+            <h1>${name}</h1>
+            <p><strong>Email:</strong> ${email}</p>
+
+            <h3>About</h3>
+            <p>${about}</p>
+
+            <h3>Skills</h3>
+            <p>${skills}</p>
+
+            <h3>Experience</h3>
+            <p>${experience}</p>
+        `;
+    }
+
+    function downloadPDF() {
+        window.print();
+    }
+</script>  
+</body>
+</html>
